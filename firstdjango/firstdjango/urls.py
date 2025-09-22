@@ -16,7 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from . import views
+from .todo_list_view import TodoListView
 
 urlpatterns = [
+    path('', views.index, name='index'),
+    path('about/', views.about, name='about'),
     path('admin/', admin.site.urls),
+
+    # path แบบมี parameter
+    path('search/<str:keyword>/<int:page>/', views.search, name='search'),
+
+    # path แบบมี query string
+    # http://localhost:8000/maps?type=roadmap&lat=13.747&lon=100.493026&z=12
+    path('maps/', views.maps, name='maps'),
+
+    # REST API
+    path('api/todos/', TodoListView.as_view())
 ]

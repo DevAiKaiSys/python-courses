@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <h1>Welcome to my website Django</h1>
+    <img
+      src="{% static 'images/pic_trulli.jpg' %}"
+      alt="Trulli"
+      width="500"
+      height="333"
+    />
+    <p>
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quisquam,
+      pariatur rerum corrupti odit iste a eveniet sit corporis fugit ea.
+    </p>
+  </body>
+</html>

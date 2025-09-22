@@ -37,3 +37,18 @@ pip install -r requirements.txt
 ```bash
 django-admin startproject firstdjango
 ```
+
+## Run project
+
+```bash
+python manage.py runserver
+```
+
+## Migrations
+
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+
+# [Django REST framework](https://www.django-rest-framework.org)
