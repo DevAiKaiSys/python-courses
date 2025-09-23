@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -40,10 +41,14 @@ INSTALLED_APPS = [
     "rest_framework",
     "api",
     "drf_spectacular",
+    "corsheaders",
 ]
 
 REST_FRAMEWORK = {
-    # YOUR SETTINGS
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
@@ -55,7 +60,24 @@ SPECTACULAR_SETTINGS = {
     # OTHER SETTINGS
 }
 
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(
+        minutes=60
+    ),  # ระยะเวลาของ Access Token คือ 1 ชั่วโมง
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),  # ระยะเวลาของ Refresh Token คือ 1 วัน
+    "ROTATE_REFRESH_TOKENS": True,  # หมุนเวลา Refresh Token
+    "BLACKLIST_AFTER_ROTATION": True,  # เปิดใช้งานการตรวจสอบ blacklist
+    "ALGORITHM": "HS256",  # อัลกอริธึมสำหรับการเข้ารหัส
+    "SIGNING_KEY": SECRET_KEY,  # คีย์สำหรับการเข้ารหัส
+    "AUTH_HEADER_TYPES": ("Bearer",),  # ประเภทของส่วนหัวสำหรับการอนุญาต
+    "AUTH_TOKEN_CLASSES": (
+        "rest_framework_simplejwt.tokens.AccessToken",
+    ),  # คลาสของสิทธิ์การเข้าสู่ระบบ
+    "UPDATE_LAST_LOGIN": True,  # อัพเดทเวลาการเข้าสู่ระบบครั้งสุดท้าย
+}
+
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",  # เพิ่ม corsheaders middleware ที่ตำแหน่งบนสุด
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -122,13 +144,38 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# CORS settings
+CORS_ALLOW_ALL_ORIGINS = True  # อนุญาตทุกโดเมน
+
+# หรือกำหนดโดเมนที่อนุญาต
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:3000",
+#     "http://someotherdomain.com",
+# ]
+
+# Methods ที่อนุญาต
+CORS_ALLOW_METHODS = [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+]
+
+# Headers ที่อนุญาต
+CORS_ALLOW_HEADERS = [
+    "content-type",
+    "authorization",
+    "x-csrftoken",
+]
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Bangkok"
 
 USE_I18N = True
 

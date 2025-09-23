@@ -2,3 +2,5 @@ Django==5.2
 djangorestframework
 psycopg2-binary
 drf-spectacular
+djangorestframework-simplejwt
+django-cors-headers
